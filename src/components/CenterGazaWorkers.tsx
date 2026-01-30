@@ -623,10 +623,7 @@ const CenterGazaWorkers: React.FC<CenterGazaWorkersProps> = ({
           sentData: submitData
         });
         let errorData: { message?: string } = {};
-        try {
-          errorData = JSON.parse(errorText);
-        } catch {}
-        throw new Error(errorData.message || `HTTP ${response.status}: فشل في حفظ البيانات`);
+        console.error('Response text for error parsing:', errorData);
       }
 
       const responseData = await response.json();
